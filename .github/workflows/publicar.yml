@@ -1,0 +1,47 @@
+# Publica o instalador do SETUP MUG como uma versão (release) deste repositório.
+# Disparado pelo vendedor: informa a versão, de onde baixar o instalador e o
+# SHA-256 esperado. Se o arquivo baixado não bater com o SHA-256, nada é publicado.
+name: Publicar instalador
+
+on:
+  workflow_dispatch:
+    inputs:
+      versao:
+        description: "Versão (ex.: 0.5.9)"
+        required: true
+      url:
+        description: "Endereço de onde baixar o instalador"
+        required: true
+      sha256:
+        description: "SHA-256 do instalador"
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    env:
+      VERSAO: ${{ inputs.versao }}
+      URL: ${{ inputs.url }}
+      SHA: ${{ inputs.sha256 }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Conferir a versão
+        run: |
+          [[ "$VERSAO" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "Versão inválida: $VERSAO"; exit 1; }
+          [[ "$SHA" =~ ^[0-9a-f]{64}$ ]] || { echo "SHA-256 inválido"; exit 1; }
+      - name: Baixar e conferir o instalador
+        run: |
+          ARQ="SetupMug-${VERSAO}-instalador.exe"
+          curl -fsSL --retry 3 -o "$ARQ" "$URL"
+          echo "${SHA}  ${ARQ}" | sha256sum -c -
+          ls -l "$ARQ"
+      - name: Publicar a versão
+        run: |
+          ARQ="SetupMug-${VERSAO}-instalador.exe"
+          gh release create "v${VERSAO}" "$ARQ" \
+            --repo "$GITHUB_REPOSITORY" \
+            --title "SETUP MUG ${VERSAO}" \
+            --notes "Instalador do SETUP MUG ${VERSAO} para Windows 10 e 11. SHA-256: ${SHA}. Baixe e compre pelo site: https://setupmug.netlify.app"
