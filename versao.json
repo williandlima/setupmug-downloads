@@ -1,0 +1,8 @@
+{
+  "versao": "0.5.12",
+  "url": "https://github.com/williandlima/setupmug-downloads/releases/download/v0.5.12/SetupMug-0.5.12-instalador.exe",
+  "sha256": "efb27399a0d9c436997b50763d10183af43fd67c8a5097b1610084f1e709a952",
+  "tamanho": 80185878,
+  "notas": "- Nova identidade visual: logo e ícone oficiais, cores da marca\n- Melhorar resolução com IA, sem internet: deixa a arte com ~300 DPI em um clique\n- Dicas de resolução no botão (i)\n- Mais tamanhos de caneca: 300 ml, 325 ml (200 × 90), 400 ml e 15 oz\n- Lista de impressoras com as instaladas no Windows, sem impressora padrão\n",
+  "assinatura": "4d74341e25ec46527a2e18a8e9bcd661ee12424f067b77816f26b4ef340eb7634fa0babb61e4ce900eac3ff17f8b9c26af1a8fb9c2957d38ceabf0e6d5e76e04"
+}
