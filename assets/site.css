@@ -164,3 +164,4 @@ a:focus-visible, button:focus-visible, input:focus-visible, .btn:focus-visible {
 .topo::after { content: ""; display: block; height: 3px; background: linear-gradient(90deg, var(--cor), var(--azul)); }
 .marca img { width: 34px; height: 34px; }
 .hero-logo { width: 260px; max-width: 70%; margin: 0 0 6px -8px; }
+@media (max-width: 760px) { .hero-logo { width: 150px; } body { padding-bottom: 72px; } }
