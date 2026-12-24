@@ -166,3 +166,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, .btn:focus-visible {
 .marca img { width: 34px; height: 34px; }
 .hero-logo { width: 260px; max-width: 70%; margin: 0 0 6px -8px; }
 @media (max-width: 760px) { .hero-logo { width: 150px; } body { padding-bottom: 72px; } }
+.tabela-rolagem { overflow-x: auto; }
+.tabela { width: 100%; border-collapse: collapse; margin: 8px 0; background: #fff; }
+.tabela th, .tabela td { padding: 10px 12px; border-bottom: 1px solid var(--borda, #dfe4ee); text-align: left; white-space: nowrap; }
+.tabela th { background: #eef2f9; font-weight: 700; }
+.tabela td:first-child { white-space: normal; }
